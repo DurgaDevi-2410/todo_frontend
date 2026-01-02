@@ -1,114 +1,122 @@
-import React, { createContext, useState, useEffect } from 'react';
-import api from '../api';
-import { jwtDecode } from 'jwt-decode';
-import axios from 'axios';
+import React, { createContext, useState, useEffect } from "react";
+import { jwtDecode } from "jwt-decode";
+import axios from "axios";
 
 const AuthContext = createContext();
-
 export default AuthContext;
 
+// ✅ Backend API URL (from Vercel env)
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const AuthProvider = ({ children }) => {
-    const getInitialUser = () => {
-        const token = localStorage.getItem('access');
-        if (!token) return null;
-        try {
-            return jwtDecode(token);
-        } catch (e) {
-            console.error("Invalid token in storage", e);
-            localStorage.removeItem('access');
-            localStorage.removeItem('refresh');
-            return null;
-        }
-    };
 
-    let [user, setUser] = useState(getInitialUser);
-    let [authTokens, setAuthTokens] = useState(() => {
-        const access = localStorage.getItem('access');
-        const refresh = localStorage.getItem('refresh');
-        return access ? { access, refresh } : null;
-    });
-    let [loading, setLoading] = useState(true);
-
-    let loginUser = async (e) => {
-        e.preventDefault();
-        try {
-            const username = e.target.username.value;
-            const password = e.target.password.value;
-            console.log("Attempting login for:", username);
-
-            let response = await axios.post('http://localhost:8000/api/token/', {
-                username,
-                password
-            });
-
-            if (response.status === 200) {
-                setAuthTokens(response.data);
-                setUser(jwtDecode(response.data.access));
-                localStorage.setItem('access', response.data.access);
-                localStorage.setItem('refresh', response.data.refresh);
-                return true;
-            }
-        } catch (error) {
-            console.error("Login Error Details:", error.response?.data || error.message);
-            const detail = error.response?.data?.detail || "Invalid username or password";
-            alert(`Login failed: ${detail}`);
-            return false;
-        }
-    };
-
-    let registerUser = async (e) => {
-        e.preventDefault();
-        try {
-            const username = e.target.username.value;
-            const password = e.target.password.value;
-            const email = e.target.email.value;
-
-            await axios.post('http://localhost:8000/api/register/', {
-                username,
-                password,
-                email
-            });
-            alert('Registration Successful! Redirecting to login...');
-            return true;
-        } catch (error) {
-            console.error("Registration Error Details:", error.response?.data || error.message);
-            let msg = 'Registration failed!';
-            const errors = error.response?.data;
-            if (errors) {
-                if (errors.username) msg = `Username: ${errors.username[0]}`;
-                else if (errors.email) msg = `Email: ${errors.email[0]}`;
-                else if (errors.detail) msg = errors.detail;
-            }
-            alert(msg);
-            return false;
-        }
+  // 🔹 Get user from stored token
+  const getInitialUser = () => {
+    const token = localStorage.getItem("access");
+    if (!token) return null;
+    try {
+      return jwtDecode(token);
+    } catch (e) {
+      console.error("Invalid token", e);
+      localStorage.removeItem("access");
+      localStorage.removeItem("refresh");
+      return null;
     }
+  };
 
-    let logoutUser = () => {
-        setAuthTokens(null);
-        setUser(null);
-        localStorage.removeItem('access');
-        localStorage.removeItem('refresh');
-    };
+  const [user, setUser] = useState(getInitialUser);
+  const [authTokens, setAuthTokens] = useState(() => {
+    const access = localStorage.getItem("access");
+    const refresh = localStorage.getItem("refresh");
+    return access ? { access, refresh } : null;
+  });
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        if (authTokens) {
-            setUser(jwtDecode(authTokens.access));
-        }
-        setLoading(false);
-    }, [authTokens, loading])
+  // 🔹 LOGIN
+  const loginUser = async (e) => {
+    e.preventDefault();
+    try {
+      const username = e.target.username.value;
+      const password = e.target.password.value;
 
-    let contextData = {
-        user: user,
-        authTokens: authTokens,
-        loginUser: loginUser,
-        registerUser: registerUser,
-        logoutUser: logoutUser,
-    };
+      const response = await axios.post(
+        `${API_URL}/api/token/`,
+        { username, password }
+      );
 
-    return (
-        <AuthContext.Provider value={contextData}>
-            {loading ? null : children}
-        </AuthContext.Provider>
-    )
-}
+      if (response.status === 200) {
+        setAuthTokens(response.data);
+        setUser(jwtDecode(response.data.access));
+        localStorage.setItem("access", response.data.access);
+        localStorage.setItem("refresh", response.data.refresh);
+        return true;
+      }
+    } catch (error) {
+      console.error("Login Error:", error.response?.data || error.message);
+      alert(
+        error.response?.data?.detail || "Invalid username or password"
+      );
+      return false;
+    }
+  };
+
+  // 🔹 REGISTER
+  const registerUser = async (e) => {
+    e.preventDefault();
+    try {
+      const username = e.target.username.value;
+      const password = e.target.password.value;
+      const email = e.target.email.value;
+
+      await axios.post(`${API_URL}/api/register/`, {
+        username,
+        password,
+        email,
+      });
+
+      alert("Registration successful! Please login.");
+      return true;
+    } catch (error) {
+      console.error("Registration Error:", error.response?.data || error.message);
+      let msg = "Registration failed!";
+      const errors = error.response?.data;
+      if (errors) {
+        if (errors.username) msg = errors.username[0];
+        else if (errors.email) msg = errors.email[0];
+        else if (errors.detail) msg = errors.detail;
+      }
+      alert(msg);
+      return false;
+    }
+  };
+
+  // 🔹 LOGOUT
+  const logoutUser = () => {
+    setAuthTokens(null);
+    setUser(null);
+    localStorage.removeItem("access");
+    localStorage.removeItem("refresh");
+  };
+
+  // 🔹 Load user on refresh
+  useEffect(() => {
+    if (authTokens) {
+      setUser(jwtDecode(authTokens.access));
+    }
+    setLoading(false);
+  }, [authTokens]);
+
+  const contextData = {
+    user,
+    authTokens,
+    loginUser,
+    registerUser,
+    logoutUser,
+  };
+
+  return (
+    <AuthContext.Provider value={contextData}>
+      {!loading && children}
+    </AuthContext.Provider>
+  );
+};
