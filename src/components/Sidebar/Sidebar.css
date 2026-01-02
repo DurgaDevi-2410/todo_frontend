@@ -1,0 +1,359 @@
+/* Sidebar Container */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: #0B0E14;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-right: 1px solid #1E293B;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    height: 100vh;
+    overflow-y: auto;
+
+    /* Transition for mobile open/close and desktop resize */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 
+  ========================================
+  RESPONSIVE SIDEBAR BEHAVIOR
+  ========================================
+*/
+
+/* Mobile & Tablet (Up to 1023px) - Drawer Mode */
+@media (max-width: 1023px) {
+    .sidebar {
+        position: fixed;
+        left: calc(-1 * var(--sidebar-width));
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+        width: 280px;
+        /* Fixed width for mobile drawer */
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+}
+
+/* Small Phones (320px - 375px) */
+@media (max-width: 375px) {
+    .sidebar {
+        width: 260px;
+        /* Slightly narrower on very small screens */
+        padding: 16px;
+    }
+}
+
+/* Desktop Styles are strictly handled by the default class and min-width override variables in index.css */
+
+
+/* Logo Area */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background-color: #111827;
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.2);
+}
+
+.logo-text {
+    font-size: 18px;
+    color: #E2E8F0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.version-text {
+    font-size: 10px;
+    color: #64748B;
+}
+
+/* Widgets */
+.widget-card {
+    background-color: #10151F;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    border: 1px solid #1E293B;
+    padding: 16px;
+}
+
+.cat-header {
+    color: var(--accent-green);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Calendar Widget */
+.calendar-widget {
+    padding: 8px 0;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.month-year {
+    font-weight: 700;
+    font-size: 13px;
+    color: #E2E8F0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.month-year .text-muted {
+    color: #64748B;
+    font-weight: 500;
+}
+
+.nav-btn {
+    color: #64748B;
+    background: transparent;
+    padding: 4px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.nav-btn:hover {
+    color: #E2E8F0;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    row-gap: 8px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    min-width: 0;
+}
+
+.day-label {
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.date-cell {
+    color: #94A3B8;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.date-cell:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+    color: #E2E8F0;
+}
+
+.date-cell.active {
+    background-color: var(--accent-green);
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+}
+
+.date-cell.today-marker {
+    color: var(--accent-green);
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent-green);
+}
+
+/* Category List Premium Styles */
+.category-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.add-cat-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.add-cat-btn:hover {
+    color: var(--accent-green);
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.category-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: #1E293B;
+}
+
+.cat-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.cat-name {
+    color: #CBD5E1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cat-right-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Hover Actions */
+.cat-actions {
+    display: none;
+    gap: 6px;
+    align-items: center;
+}
+
+.category-item:hover .cat-actions {
+    display: flex;
+}
+
+/* On Touch/Mobile Devices - Always show or provide alternate way, 
+   but for now we keep hover as primary. 
+   Optionally enable persistent actions on small screens if requested. 
+*/
+@media(hover: hover) and (pointer: fine) {
+    .cat-actions {
+        display: none;
+    }
+
+    .category-item:hover .cat-actions {
+        display: flex;
+    }
+}
+
+@media (hover: none) {
+
+    /* Touch devices: always show actions or handle differently. 
+       Showing always for usability on tablet/mobile */
+    .cat-actions {
+        display: flex;
+        opacity: 0.8;
+    }
+}
+
+
+.cat-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    opacity: 0.6;
+    transition: all 0.2s;
+    display: flex;
+}
+
+.cat-action-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.cat-action-btn.edit {
+    color: #64748B;
+}
+
+.cat-action-btn.del {
+    color: #EF4444;
+}
+
+/* Count Badge */
+.cat-count-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    min-width: 24px;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+/* Mode: Adding/Editing */
+.category-item.adding-mode,
+.category-item.editing-mode {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #1E293B;
+}
+
+.cat-edit-input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    font-size: 14px;
+    outline: none;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.action-btn.save {
+    color: var(--accent-green);
+}
+
+.action-btn.cancel {
+    color: #EF4444;
+}

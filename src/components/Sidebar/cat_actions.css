@@ -1,0 +1,15 @@
+/* Category Actions */
+.cat-actions {
+    display: none;
+    align-items: center;
+    gap: 4px;
+}
+
+.category-item:hover .cat-actions {
+    display: flex;
+}
+
+.category-item.editing {
+    background: #1e293b;
+    border-radius: 4px;
+}

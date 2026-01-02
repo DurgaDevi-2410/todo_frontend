@@ -1,0 +1,37 @@
+/* Status Tabs in TopBar */
+.status-tabs-container {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.status-tab {
+    background: transparent;
+    border: 1px solid #334155;
+    color: #E2E8F0;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    /* Bold */
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    letter-spacing: 1px;
+}
+
+.status-tab:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+.status-tab.active {
+    background-color: var(--accent-green);
+    /* Neon Green Background */
+    color: #000;
+    /* Black Text */
+    border-color: var(--accent-green);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+    /* Glow */
+}

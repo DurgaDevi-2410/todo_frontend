@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Dark Theme Palette */
+  --bg-color: #0B0E14;
+  --font-main: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  /* Main background (deep dark blue/black) */
+  --sidebar-bg: #151A23;
+  --card-bg: #151A23;
+
+  /* Shared with sidebar for consistency */
+  --input-bg: #1C222E;
+
+  --text-main: #FFFFFF;
+  --text-secondary: #9CA3AF;
+  /* Gray-400 */
+  --text-muted: #6B7280;
+  /* Gray-500 */
+
+  --primary-color: #2DD4BF;
+  /* Teal/Cyan */
+  --accent-green: #4ADE80;
+  /* Bright Green */
+  --accent-purple: #8B5CF6;
+  /* Purple */
+  --accent-blue: #3B82F6;
+  /* Blue */
+  --accent-orange: #F97316;
+  /* Orange */
+
+  --border-color: #2D3342;
+
+  /* default radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Sidebar Width Default */
+  --sidebar-width: 300px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 14px;
+  /* Base size */
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+/* App Container Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Typography Utilities */
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+}
+
+/* 
+  ========================================
+  RESPONSIVE BREAKPOINTS (Global adjustments)
+  ========================================
+*/
+
+/* 320px – Very small phones (old Android) */
+@media (max-width: 320px) {
+  :root {
+    --radius-md: 8px;
+    --radius-lg: 10px;
+  }
+
+  body {
+    font-size: 12px;
+  }
+}
+
+/* 360px – Common Android phones */
+@media (min-width: 321px) and (max-width: 360px) {
+  :root {
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-size: 13px;
+  }
+}
+
+/* 375px – iPhone SE / 12/13/14 Mini */
+@media (min-width: 361px) and (max-width: 375px) {
+  body {
+    font-size: 13.5px;
+  }
+}
+
+/* 390px – iPhone 12/13 Pro */
+@media (min-width: 376px) and (max-width: 390px) {
+  /* Standard base size usually works here */
+}
+
+/* 414px – iPhone Plus / Pro Max */
+@media (min-width: 391px) and (max-width: 428px) {
+  /* Slightly more breathing room */
+}
+
+/* 600px – Small tablets / large phones */
+/* 768px – iPad (Portrait) */
+/* 800px – Android tablets */
+/* 834px – iPad Pro (Portrait) */
+/* Tablet Range (600px -> 1023px) handled in component files mostly */
+
+/* 1024px – Small laptops / iPad landscape */
+@media (min-width: 1024px) {
+  /* Sidebar becomes visible fixed, layout shifts */
+}
+
+/* 1280px – Normal laptops */
+@media (min-width: 1280px) {
+  .app-container {
+    max-width: 100%;
+    /* Fluid full width */
+  }
+}
+
+/* 1366px – Most common laptop screen */
+@media (min-width: 1366px) {
+  /* Refinements if needed */
+}
+
+/* 1440px – Large laptops */
+@media (min-width: 1440px) {
+  :root {
+    --sidebar-width: 320px;
+  }
+}
+
+/* 1600px – Large desktop */
+@media (min-width: 1600px) {
+  :root {
+    --sidebar-width: 340px;
+  }
+}
+
+/* 1920px – Full HD (most desktops) */
+@media (min-width: 1920px) {
+  body {
+    font-size: 15px;
+  }
+
+  :root {
+    --sidebar-width: 360px;
+  }
+}
+
+/* 2560px – 2K screens */
+@media (min-width: 2560px) {
+  body {
+    font-size: 16px;
+  }
+
+  :root {
+    --sidebar-width: 400px;
+  }
+}
+
+/* 3840px – 4K screens */
+@media (min-width: 3840px) {
+  body {
+    font-size: 20px;
+  }
+
+  :root {
+    --sidebar-width: 500px;
+  }
+}
+
+/* Utility Classes */
+.mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  .mobile-only {
+    display: flex !important;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+}
